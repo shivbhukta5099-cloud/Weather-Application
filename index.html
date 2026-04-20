@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCast Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-panel">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Weather Dashboard</p>
+          <h1>SkyCast</h1>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <span class="theme-icon" aria-hidden="true">Theme</span>
+        </button>
+      </div>
+
+      <form class="search-form" id="searchForm">
+        <label class="sr-only" for="cityInput">Search city</label>
+        <input id="cityInput" type="search" placeholder="Search city, e.g. Mumbai" autocomplete="off" required>
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="status-message" id="statusMessage" role="status"></div>
+
+      <section class="current-weather" id="currentWeather">
+        <div class="weather-art" id="weatherArt" aria-hidden="true"></div>
+        <div class="weather-main">
+          <p class="place" id="placeName">Mumbai, India</p>
+          <div class="temp-row">
+            <span class="temperature" id="temperature">--</span>
+            <span class="degree">&deg;C</span>
+          </div>
+          <p class="condition" id="condition">Search a city to begin</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="details-panel">
+      <div class="metric-grid">
+        <article class="metric-card">
+          <span class="metric-label">Humidity</span>
+          <strong id="humidity">--</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Wind</span>
+          <strong id="wind">--</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Feels Like</span>
+          <strong id="feelsLike">--</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">UV Index</span>
+          <strong id="uvIndex">--</strong>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <h2>5-Day Forecast</h2>
+        <p id="updatedAt">Waiting for weather data</p>
+      </div>
+      <p class="search-time" id="searchedAt">Search time will appear here</p>
+      <div class="forecast-list" id="forecastList"></div>
+
+      <div class="section-heading">
+        <h2>Recent Searches</h2>
+        <button class="clear-history" id="clearHistory" type="button">Clear</button>
+      </div>
+      <div class="recent-list" id="recentList"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
